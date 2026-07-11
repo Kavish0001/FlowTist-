@@ -26,3 +26,7 @@ venv/
 .idea/
 .vscode/
 *.log
+
+# local-only (not published)
+.claude/
+INTERVIEW.md
