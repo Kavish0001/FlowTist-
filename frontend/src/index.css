@@ -1,0 +1,319 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ===================================================================
+     FlowTist retro palette
+       Deep Indigo  #170C79  ~ hsl(246 82% 26%)
+       Cream        #EFE3CA  ~ hsl(40 54% 86%)
+       Teal         #56B6C6  ~ hsl(189 50% 56%)
+       Aqua         #8ACBD0  ~ hsl(184 43% 68%)
+       Mint         #3ECF8E  ~ hsl(153 60% 53%)
+     Light = warm cream paper + inked indigo. Dark = deep indigo night.
+     =================================================================== */
+  :root {
+    --background: 40 50% 88%;
+    --foreground: 245 55% 15%;
+
+    --card: 42 52% 95%;
+    --card-foreground: 245 55% 15%;
+
+    --popover: 42 52% 96%;
+    --popover-foreground: 245 55% 15%;
+
+    --primary: 246 80% 27%;
+    --primary-foreground: 40 56% 92%;
+
+    --secondary: 40 38% 82%;
+    --secondary-foreground: 245 45% 22%;
+
+    --muted: 40 34% 84%;
+    --muted-foreground: 245 16% 40%;
+
+    --accent: 189 48% 52%;
+    --accent-foreground: 245 55% 14%;
+
+    --destructive: 6 62% 50%;
+    --destructive-foreground: 40 56% 94%;
+
+    --border: 40 26% 76%;
+    --input: 40 28% 80%;
+    --ring: 246 60% 45%;
+
+    --radius: 0.7rem;
+
+    /* Brand accents (fixed hues, used for gradients / retro pops) */
+    --indigo: 246 80% 27%;
+    --teal: 189 50% 56%;
+    --aqua: 184 43% 68%;
+    --mint: 153 60% 53%;
+    --cream: 40 54% 86%;
+
+    /* Text-gradient stops (retro ink → teal → mint) */
+    --grad-from: 246 74% 40%;
+    --grad-via: 189 55% 44%;
+    --grad-to: 152 62% 40%;
+
+    /* Glass surface tokens (light) — warm cream frosted paper */
+    --glass-bg: 249 244 233;
+    --glass-alpha: 0.66;
+    --glass-border: 255 252 244;
+    --glass-border-alpha: 0.6;
+    --glass-shadow: 43 30 92;
+
+    /* Canvas / editor tokens */
+    --canvas-bg: 40 46% 90%;
+    --canvas-dot: 40 22% 72%;
+  }
+
+  .dark {
+    --background: 245 52% 8%;
+    --foreground: 40 48% 90%;
+
+    --card: 245 42% 12%;
+    --card-foreground: 40 48% 90%;
+
+    --popover: 245 44% 11%;
+    --popover-foreground: 40 48% 90%;
+
+    --primary: 248 72% 70%;
+    --primary-foreground: 245 55% 10%;
+
+    --secondary: 245 30% 18%;
+    --secondary-foreground: 40 44% 88%;
+
+    --muted: 245 26% 16%;
+    --muted-foreground: 40 18% 66%;
+
+    --accent: 153 58% 52%;
+    --accent-foreground: 245 55% 10%;
+
+    --destructive: 6 60% 56%;
+    --destructive-foreground: 40 50% 94%;
+
+    --border: 245 26% 22%;
+    --input: 245 26% 22%;
+    --ring: 248 72% 66%;
+
+    --indigo: 248 72% 70%;
+    --teal: 189 55% 60%;
+    --aqua: 184 45% 66%;
+    --mint: 153 58% 56%;
+    --cream: 40 48% 90%;
+
+    --grad-from: 248 78% 76%;
+    --grad-via: 189 60% 62%;
+    --grad-to: 153 62% 60%;
+
+    --glass-bg: 30 24 74;
+    --glass-alpha: 0.5;
+    --glass-border: 138 203 208;
+    --glass-border-alpha: 0.16;
+    --glass-shadow: 6 5 26;
+
+    --canvas-bg: 245 50% 9%;
+    --canvas-dot: 245 26% 22%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-primary/25;
+  }
+
+  /* Themed scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-foreground/15;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-foreground/25;
+    background-clip: padding-box;
+  }
+}
+
+@layer components {
+  /* Matte frosted surface. Deliberately low-gloss: heavier blur, muted
+     saturation, NO bright inner highlight, and a soft diffuse shadow — a
+     powdery frosted glass rather than a shiny acrylic. Used across panels,
+     cards, bars, dialogs. Pairs with the retro palette + serif accents. */
+  .glass {
+    background-color: rgb(var(--glass-bg) / var(--glass-alpha));
+    -webkit-backdrop-filter: blur(20px) saturate(112%);
+    backdrop-filter: blur(20px) saturate(112%);
+    border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+    box-shadow: 0 8px 26px -16px rgb(var(--glass-shadow) / 0.3);
+  }
+
+  .glass-strong {
+    background-color: rgb(var(--glass-bg) / calc(var(--glass-alpha) + 0.16));
+    -webkit-backdrop-filter: blur(26px) saturate(118%);
+    backdrop-filter: blur(26px) saturate(118%);
+    border: 1px solid rgb(var(--glass-border) / calc(var(--glass-border-alpha) + 0.1));
+    box-shadow: 0 16px 44px -24px rgb(var(--glass-shadow) / 0.4);
+  }
+
+  .glass-hairline {
+    box-shadow: 0 1px 0 0 rgb(var(--glass-border) / 0.12) inset;
+  }
+
+  /* Floating "island" surface — a detached matte frosted pill/bar. Adds a
+     soft lifted shadow plus a faint top inner hairline so it reads as a
+     tactile object hovering above the page rather than a flat banner. */
+  .island {
+    box-shadow:
+      0 12px 44px -18px rgb(var(--glass-shadow) / 0.45),
+      0 1px 0 0 rgb(var(--glass-border) / 0.4) inset;
+  }
+
+  /* Gentle hover lift used on interactive cards/buttons. */
+  .lift {
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(
+      92deg,
+      hsl(var(--grad-from)),
+      hsl(var(--grad-via)),
+      hsl(var(--grad-to))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Retro paper grain — a faint fibrous noise overlaid on large surfaces.
+     Pure CSS via an inline SVG turbulence filter, so no asset to ship. */
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Retro chip / eyebrow label — small uppercase pill with a hairline. */
+  .retro-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+
+  /* Loading skeleton shimmer */
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-foreground/[0.06];
+  }
+  .skeleton::after {
+    @apply absolute inset-0 -translate-x-full;
+    content: '';
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--glass-shadow) / 0.06),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .drag-none {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
+
+/* ---- React Flow theming to match the glass design system ---- */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__background {
+  background-color: hsl(var(--canvas-bg));
+}
+.react-flow__edge-path {
+  stroke: hsl(var(--primary));
+  stroke-width: 2;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:focus .react-flow__edge-path {
+  stroke: hsl(var(--accent));
+  stroke-width: 2.5;
+}
+.react-flow__handle {
+  width: 11px;
+  height: 11px;
+  border-width: 2px;
+  background: hsl(var(--card));
+  border-color: hsl(var(--primary));
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.react-flow__handle:hover {
+  transform: scale(1.35);
+  background: hsl(var(--primary));
+}
+.react-flow__handle-connecting {
+  background: hsl(var(--accent));
+}
+.react-flow__controls {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -12px rgb(2 6 23 / 0.4);
+}
+.react-flow__controls-button {
+  background: hsl(var(--card));
+  border-bottom: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+.react-flow__controls-button:hover {
+  background: hsl(var(--muted));
+}
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+.react-flow__minimap {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.react-flow__node.selected .ft-node {
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 2px;
+}
+.react-flow__selection {
+  background: hsl(var(--primary) / 0.08);
+  border: 1px solid hsl(var(--primary) / 0.5);
+}
